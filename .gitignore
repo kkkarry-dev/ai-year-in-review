@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.ai-review*
+ai-review-*/
+dist/
+# Output directories in the quick start and guides can hold private usage data.
+/my-ai-year/
+/demo/
+/example/
+/refreshed/
+/review-2026/
+/csv-example/
+/combined/
+/combined-2026/
+/formats/
+/replay/
+/images-only/
+/meta-year/
+/doubao-2026/

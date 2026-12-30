@@ -1,0 +1,4 @@
+interface:
+  display_name: "我的 AI 使用年报"
+  short_description: "统计全年模型、厂商、客户端和 Token，按半月查看全年趋势和主力模型变化"
+  default_prompt: "请用 $ai-year-in-review 自动查找本机支持的 Agent，按本地时间汇总我今年的 AI 使用记录，生成交互报告、长图和九张方图，说明哪些来源缺失。"

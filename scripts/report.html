@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>__YEAR_TITLE__</title>
+<style>
+:root{--ink:#181d31;--blue:#264de7;--dim:#626a7f;--line:#e1e4ef;--paper:#f5f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Inter,"SF Pro Display",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{width:min(1136px,93%);margin:auto;padding:0 0 55px}
+nav,.flex,.options,.head,.brand,.pair,.key,.actions,.events,.shelf{display:flex;align-items:center}
+nav,.head,.shelf,.pair{justify-content:space-between}
+html{color-scheme:light}
+#topbar{position:sticky;top:0;z-index:10;background:#f5f6faf7;backdrop-filter:blur(12px);height:64px;gap:16px;border-bottom:1px solid #d7dce8}
+#chapters{display:flex;align-items:stretch;height:100%;gap:24px}
+#chapters a{position:relative;display:flex;align-items:center;text-decoration:none;color:#525c75;font-weight:500;font-size:14px;white-space:nowrap}
+#chapters a:hover,#chapters a[aria-current]{color:var(--blue)}
+#chapters a[aria-current]{font-weight:700}
+#chapters a[aria-current]::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--blue)}
+#chapters a:focus-visible{outline:2px solid var(--blue)}
+#progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:#ff6a00;transform:scaleX(0);transform-origin:left}
+#overview,main>section{scroll-margin-top:calc(var(--bar,75px) + 12px)}
+@media(max-width:1020px){
+ #topbar .brand{font-size:0;letter-spacing:0;gap:0}
+ #chapters{gap:16px}
+}
+@media(max-width:760px){
+ #topbar{height:52px;gap:0}
+ #topbar .brand,#topbar .actions{display:none}
+ #chapters{width:100%;justify-content:space-between;gap:0}
+}
+@media(max-width:480px){#chapters a{font-size:clamp(10px,3.15vw,13px)}}
+
+.brand{font-weight:750;letter-spacing:1.4px;font-size:13px;gap:10px}
+.brand svg{width:26px;height:26px}
+.ai-logo{width:19px;height:19px;object-fit:contain;vertical-align:-.26em;margin-right:6px;flex:none}
+.portion .ai-logo,.key .ai-logo,td label .ai-logo{margin-right:0}
+#tooltip .ai-logo{width:20px;height:20px;background:white;border-radius:5px;padding:2px;vertical-align:-.44em}
+#ranks small .ai-logo,#ranks details .ai-logo,#months .ai-logo{width:15px;height:15px;margin-right:4px}
+#licenses pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;line-height:1.5}
+.actions,.options,.flex{gap:12px;flex-wrap:wrap}
+#tag{background:#ffe8c7;color:#8d4205;font-weight:600;border-radius:5px;font-size:12px;padding:3px 9px}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+h1{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.05em;line-height:1.3;font-weight:800;overflow-wrap:anywhere;text-wrap:balance}
+h1 span{display:inline-block;white-space:pre}
+h2{font-size:22px;letter-spacing:-.5px;line-height:1.5}
+h3{font-size:16px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1.4}
+button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:hover,select:hover{border-color:#aab7ec}
+button:disabled,select:disabled{opacity:.6;cursor:auto}
+#print{background:transparent;border:0;font-size:13px;padding:5px 0 5px 5px;color:#49516c}
+#print svg{vertical-align:-3px;margin-right:6px}
+.shelf{gap:28px;padding:40px 4px 33px}
+.shelf>div{min-width:0;flex:1}
+#year{width:32%;max-width:310px;flex:none}
+#story{color:#515975;font-size:16px;margin-top:11px;overflow-wrap:anywhere}
+#story b{color:var(--blue)}
+#story,.metrics small{text-wrap:pretty}
+.mono,.index,footer,li time{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.mono{font-size:12px;color:var(--dim);margin-bottom:7px;letter-spacing:.5px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:28px 32px;margin-bottom:18px;box-shadow:0 3px 5px #17235403}
+.metrics{display:grid;grid-template-columns:1.5fr 1fr 1.05fr 1fr;padding:25px 32px}
+.metrics.withBuddy{grid-template-columns:1.56fr 1fr 1.05fr 1fr 1.24fr}
+dl{min-width:0;padding:0 10px 0 clamp(15px,1.8vw,25px);border-left:1px solid var(--line)}
+dl:first-child{padding-left:0;border:0}dl:last-child{padding-right:0}
+dt{font-size:14px;color:#505970}
+dd{font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-.05em;line-height:1.35;overflow-wrap:anywhere}
+dl:first-child dd{color:var(--blue)}
+.withBuddy dd{font-size:clamp(26px,3vw,40px);line-height:1.45}
+.metrics dl:nth-child(3) dd{font-size:clamp(20px,2.1vw,28px);line-height:2.06}
+#best-partner dt{display:flex;align-items:center;gap:6px}
+#best-partner dt::before{content:"";width:16px;height:16px;flex:none;background:#ff6a00;clip-path:polygon(50% 0,62% 33%,100% 50%,62% 65%,50% 100%,36% 65%,0 50%,36% 33%)}
+#best-partner dd{padding-top:8px;display:grid;gap:3px;letter-spacing:0;line-height:1.35}
+#best-partner span{font-size:clamp(14px,1.18vw,16px)}
+#best-partner span .ai-logo{width:17px;height:17px;margin-right:4px;vertical-align:-.2em}
+#best-partner strong{font-size:clamp(19px,1.85vw,24px);font-weight:750;line-height:1.16;letter-spacing:-.03em;color:var(--blue)}
+small,.note{font-size:13px;color:var(--dim);font-weight:400}
+.index{color:var(--blue);font-size:14px;font-weight:700;vertical-align:3px;margin-right:11px}
+.head{gap:12px;flex-wrap:wrap}
+.tabs{display:flex;padding:3px;border-radius:10px;gap:1px;background:#f0f2f7}
+.tabs button{background:none;border:0;border-radius:7px;padding:6px 14px;font-size:13px;color:var(--dim)}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #17225120;font-weight:600;color:var(--blue)}
+select,#search{font-size:13px;height:36px}
+#search{cursor:text;width:215px;min-width:0}
+#more,#reset{font-size:13px;color:var(--blue)}
+#more{border:0;padding:4px 0;margin-left:auto}
+.chart-controls{display:flex;align-items:center;gap:16px;margin:16px 0 7px;flex-wrap:wrap}
+.all{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;color:#243451;font-weight:600;white-space:nowrap;--c:var(--blue)}
+#legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin:6px 0;max-height:92px;overflow-y:auto;padding:3px}
+#legend.expanded{max-height:none}
+.key[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.key[aria-pressed=false] .dot{background:transparent;border:1.5px solid var(--c)}
+#pies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.pie{min-width:0;padding:0 24px}
+.pie+.pie{border-left:1px solid var(--line)}
+.pie:first-child{padding-left:0}.pie:last-child{padding-right:0}
+.pie h3{font-size:16px;text-align:center;font-weight:650}
+.pie .ring{position:relative;margin:12px auto 16px;width:min(168px,100%);aspect-ratio:1}
+.ring svg{display:block;width:100%;height:100%;overflow:visible}
+.slice{cursor:pointer;transition:opacity .15s}
+.inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;line-height:1.35;text-align:center}
+.inside strong{font-size:23px;letter-spacing:-.4px}
+.inside span,.inside small{font-size:12px;color:var(--dim);max-width:64%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inside small{font-size:11px}
+.parts{display:grid;gap:2px;grid-template-columns:minmax(0,1fr)}
+.portion{width:100%;min-width:0;display:flex;gap:8px;align-items:center;background:none;border:0;border-radius:6px;text-align:left;font-size:13px;padding:4px 8px;line-height:1.4}
+.portion b{margin-left:auto;flex:none;font-size:13px;font-weight:600}
+.portion span{overflow-wrap:anywhere}
+.portion:hover,.portion[aria-pressed=true]{background:#f0f4fd}
+@media(max-width:1020px){
+ .pie{padding:0 12px}.pie .ring{width:min(148px,100%)}
+ .inside strong{font-size:19px}
+}
+@media(max-width:760px){
+ #pies{grid-template-columns:1fr;margin-top:16px}
+ #pies .pie{padding:12px 0;display:grid;align-items:center;grid-template-columns:minmax(112px,36%) minmax(0,1fr);gap:7px 18px}
+ #pies .pie+.pie{border:0;border-top:1px solid var(--line)}
+ .pie .ring{margin:8px auto 0}
+}
+@media(max-width:480px){
+ #pies .pie{display:block}
+ .pie .ring{margin:12px auto}
+ .portion{padding:6px 3px}
+}
+
+.key{border:0;padding:3px 0;background:none;gap:7px;font-size:13px;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.key:hover{color:var(--blue)}
+.dot{display:inline-block;width:10px;height:10px;background:var(--c);border-radius:50%;flex:none}
+#plot{position:relative}
+#chart{display:block;width:100%;touch-action:pan-y;outline-offset:0}
+#chart text{font:12px Arial,"PingFang SC",sans-serif;fill:#6d758b}
+#tooltip{position:absolute;pointer-events:none;background:#141c36f5;color:white;padding:14px 16px;border-radius:12px;font-size:12px;width:min(320px,95%);overflow-wrap:anywhere;top:16px;box-shadow:0 8px 30px #0e18321f;z-index:2}
+#tooltip .pair{gap:12px;margin-top:4px}
+.pair span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pair .dot{margin-right:6px}
+#caption{border-top:1px solid var(--line);padding-top:15px;margin-top:10px;font-size:13px;color:var(--dim)}
+#timeline{display:grid;list-style:none;padding:0;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(198px,100%),1fr));gap:12px}
+#timeline li{padding:15px 17px;background:#f6f7fb;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+li time{color:#485675;font-size:13px}
+li h3{margin:5px 0 3px;letter-spacing:-.3px}
+li p{color:var(--dim);font-size:13px}
+#ranking,#months{overflow:auto;max-height:680px;margin-top:14px}
+#ranking table,#months table{border-collapse:separate;border-spacing:0}
+#ranking th,#months th{position:sticky;top:0;z-index:2;background:var(--paper)}
+#ranking td:first-child,#ranking th:first-child{min-width:225px;position:sticky;left:0}
+#ranking td:first-child{z-index:1;background:white}
+#ranking th:first-child,#months th:first-child{z-index:3}
+#ranks details{margin-left:24px;padding:3px 0 0}
+#ranks summary{color:var(--blue);font-size:12px;font-weight:500}
+#ranks details p{font-size:12px;font-weight:400;line-height:1.5;margin:3px 0;white-space:normal}
+#ranking tr.total td{background:#f2f5fd;font-weight:700}
+#ranking tr.total td:first-child{padding-left:6px}
+#monthnote,#month-value{margin-top:10px}
+#months{max-height:640px}
+#months table{min-width:880px}
+#months td,#months th{padding:8px 12px}
+#months td:first-child,#months th:first-child{position:sticky;left:0;min-width:72px}
+#months td:first-child{background:white}
+#months tr.sum td{background:#f2f5fd;font-weight:700}
+#months tr:last-child td{background:#fff1e7;color:#933b00}
+#months td[data-detail]{cursor:pointer}
+#months td[aria-selected=true]{outline:2px solid var(--blue);outline-offset:-2px}
+#coverage{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#client-check{margin-top:22px;padding:0;border:1px solid #dce4f7;border-radius:12px;overflow:hidden}
+#client-check summary{padding:12px 16px;color:#2248c5;background:#f4f7ff}
+#client-overview{display:inline-block;color:var(--dim);font-size:12px;font-weight:400;margin-left:10px}
+#client-check .body{padding:15px 16px}
+#client-search{font-size:14px;cursor:text;max-width:100%;width:290px}
+#client-list{max-height:420px;overflow:auto;margin-top:10px}
+.client-line{display:grid;grid-template-columns:minmax(125px,1fr) 88px minmax(170px,1fr) minmax(225px,1.8fr);padding:10px 2px;gap:12px;align-items:center;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.client-line+.client-line{border-top:1px solid var(--line)}
+.client-line strong{color:var(--ink)}
+.client-line span{font-size:12px;font-weight:600;padding:3px 8px;background:#f0f2f8;border-radius:5px;justify-self:start}
+.client-line .measured{color:#175946;background:#e1f6ef}
+.client-line .partial{color:#8d480e;background:#fff1da}
+.client-line b{color:#39415a;font-weight:500}
+.client-line small{font-size:12px}
+@media(max-width:830px){
+ #client-overview{display:block;margin:4px 0 0}
+ .client-line{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0}
+ .client-line b,.client-line small{grid-column:1/-1}
+ #client-search{width:100%}
+}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:12px 9px;border-bottom:1px solid #eceef5}
+th{color:var(--dim);font-size:12px;font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border:0}
+td:first-child{white-space:normal;min-width:185px;max-width:310px;overflow-wrap:anywhere;font-weight:600}
+td small{display:block;font-size:12px;margin-left:24px;line-height:1.45;padding-top:2px}td label{display:flex;align-items:center;gap:9px;cursor:pointer}
+input[type=checkbox]{width:15px;height:15px;accent-color:var(--c);margin:0;flex:none}
+.bar{display:inline-block;width:78px;background:#eff1f7;height:6px;border-radius:4px;vertical-align:middle;margin-right:10px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:4px}
+#ranknote{margin-top:15px}
+#record-trend{color:var(--blue);background:#f2f5ff;margin-top:10px;font-size:14px;font-weight:650}
+#trend .sample-label{font-size:12px;letter-spacing:0;vertical-align:middle;margin-left:8px;background:#fff0db;color:#8d4205;padding:3px 8px;border-radius:5px}
+#legend.matched:not(.expanded) button[aria-pressed=false]{display:none}
+details{padding:6px 3px;color:var(--dim);font-size:13px;line-height:1.9}
+summary{cursor:pointer;font-size:14px;color:var(--ink);font-weight:600}
+details p{margin:8px 0;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:25px;padding-top:18px;border-top:1px solid #d7dce8;font-size:12px;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+ .metrics,.metrics.withBuddy{grid-template-columns:1.3fr 1fr;gap:18px 0}
+ .panel.metrics dl:nth-child(3){border:0;padding-left:0}
+ .metrics #best-partner{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+ .metrics dd{font-size:clamp(18px,5.6vw,32px)}
+ .metrics dl:nth-child(3) dd{font-size:clamp(18px,5.1vw,26px);line-height:1.6}
+ #best-partner dt{flex:none}#best-partner dd{text-align:right;padding:0;min-width:0}
+ #best-partner strong{font-size:21px}
+}
+@media(max-width:900px){
+ .panel{padding:22px}.metrics dl{padding-left:15px}.metrics dl:first-child{padding-left:0}
+ .tabs button{padding:6px 10px}.options{gap:7px}.bar{display:none}
+}
+@media(max-width:720px){
+ main{width:94%;padding-top:0}.brand{font-size:11px;letter-spacing:1px;gap:6px}.brand svg{width:22px;height:22px}
+ .actions{gap:7px}#print svg{display:none}
+ .shelf{display:block;padding:24px 3px 20px;position:relative}
+ #year{position:absolute;right:3px;top:26px;width:21%}
+ #story{font-size:14px;margin-top:7px}.mono{font-size:11px;margin-bottom:10px;letter-spacing:0}
+ h2{font-size:19px}.index{vertical-align:2px}
+ .panel{padding:18px 15px;border-radius:15px;margin-bottom:12px}
+ #months{scrollbar-width:thin}
+ #months td,#months th{padding:8px}
+ #months td:first-child,#months th:first-child{min-width:61px}
+ #monthnote::after{content:" 左右滑动查看更多客户端。"}
+ .chart-controls{gap:9px}
+ #legend{max-height:116px}
+ #list .flex{width:100%;gap:8px}
+ #search{flex:1;width:auto;padding:6px}
+ #reset{padding:6px 8px}
+ dt{font-size:13px}small,.note,#caption{font-size:12px}
+ .mono{width:78%;overflow-wrap:anywhere}
+ .options{width:100%}.tabs button{padding:6px 9px}
+ #legend{gap:4px 11px;margin:13px 0 0}.key{font-size:12px}
+ #chart text{font-size:10px}#timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+ #timeline li{padding:12px}li h3{font-size:14px}li p{font-size:12px}
+ table{font-size:13px}td:first-child,th:first-child{min-width:125px;position:sticky;left:0;background:white;box-shadow:3px 0 3px -3px #ccd0df}
+ #ranking{overflow:visible;max-height:none}
+ #ranking td:first-child{min-width:0;position:static}
+ #ranking tr.total{background:#f2f5fd;padding:10px 5px}
+ #ranking table,#ranking tbody{display:block;width:100%}
+ #ranking thead{display:none}
+ #ranks tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;border-bottom:1px solid var(--line);padding:10px 0}
+ #ranks td{position:static;text-align:right;max-width:none;min-width:0;border:0;padding:0;box-shadow:none}
+ #ranks td:first-child{grid-column:1/-1;text-align:left;padding-bottom:6px}
+ #ranking tr.total td:first-child{padding-left:0}
+ #ranks td:not(:first-child){display:flex;justify-content:space-between;white-space:normal;font-size:12px;overflow-wrap:anywhere}
+ #ranks td:not(:first-child):before{content:attr(data-label);color:var(--dim);padding-right:5px;flex:none}
+ #search{width:126px}#print{font-size:12px}footer{font-size:10px;gap:10px}
+}
+@media(max-width:360px){.brand{font-size:10px}#year{display:none}.tabs button{padding:6px 8px}select{padding:6px}#tag{padding:2px 5px}}
+@media print{
+ body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%;padding:0}.panel{padding:16px;box-shadow:none}
+ #print,#tooltip,#chapters,.all,.chart-controls,#search,.key[aria-pressed=false],.tabs button:not([aria-pressed=true]){display:none}
+ #topbar,#reset,#monthnote::after{display:none}#legend,#ranking,#months{max-height:none;overflow:visible}
+ #months table{min-width:0;font-size:9px;white-space:normal;overflow-wrap:anywhere;table-layout:fixed}
+ #months td,#months th{padding:4px 2px}
+ #ranking th,#months th,#ranking td:first-child,#months td:first-child,#months th:first-child{position:static}
+ #pies{grid-template-columns:repeat(3,minmax(0,1fr))}#pies .pie{display:block;padding:0 10px}.pie .ring{width:145px}
+ .panel:not(#list),tr{break-inside:avoid}#ranking{overflow:visible}table{font-size:11px}.bar{display:none}
+}
+#coverage-grid{overflow-x:auto;margin:20px 0 10px}
+.monthline{display:grid;grid-template-columns:145px repeat(12,minmax(31px,1fr));gap:5px;margin-bottom:5px;align-items:center;min-width:580px}
+.monthline span{font-size:12px;text-align:center;color:var(--dim)}
+.monthline strong{font-size:13px;position:sticky;left:0;background:white;padding:5px 0;overflow-wrap:anywhere}
+.monthline button{padding:0;height:29px;border:0;border-radius:6px;font-size:13px;font-weight:600}
+.monthline button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+#monthread{padding:11px;background:#f5f7fd;font-size:13px;overflow-wrap:anywhere}
+#sources{margin:18px 0}
+@media(max-width:720px){.monthline{min-width:0;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.monthline strong{grid-column:1/-1}.monthline button{height:25px;font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<nav id="topbar" aria-label="年报章节">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" id="mark"></svg>AI YEAR IN REVIEW</div>
+<div id="chapters">
+<a href="#overview" aria-current="location">总览</a>
+<a href="#distribution">用量分布</a>
+<a href="#trend">全年趋势</a>
+<a href="#leaders">榜首变化</a>
+<a href="#list">全年排行</a>
+<a href="#monthly">月度用量</a>
+</div><i id="progress" aria-hidden="true"></i>
+<div class="actions"><span id="tag" hidden>模拟数据</span><button id="print"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>打印 / PDF</button></div>
+</nav>
+<header class="shelf" id="overview">
+<div><p class="mono" id="dates"></p><h1>__YEAR_TITLE__</h1><p id="story"></p></div>
+<svg id="year" viewBox="0 0 230 70" aria-hidden="true"></svg>
+</header>
+<noscript>请启用浏览器 JavaScript 查看离线报告，也可直接阅读同目录下的半月 CSV。</noscript>
+<section class="metrics panel" id="metrics"></section>
+<section class="panel" id="distribution">
+<div class="head"><h2><span class="index">01</span>用量分布</h2><span class="note" id="pie-note"></span></div>
+<div id="pies"></div>
+<details id="client-check" hidden>
+<summary>查看全部客户端<span id="client-overview"></span></summary>
+<div class="body">
+<div class="head"><input id="client-search" type="search" placeholder="搜索客户端，如 Antigravity" aria-label="搜索全部客户端"><span id="client-count" class="note" aria-live="polite"></span></div>
+<p class="note" id="client-hint"></p>
+<div id="client-list"></div>
+</div>
+</details>
+</section>
+<section class="panel" id="trend" tabindex="-1">
+<div class="head">
+<h2><span class="index">02</span>全年趋势<span class="sample-label" hidden>模拟数据</span></h2>
+<div class="options">
+<div class="tabs" aria-label="统计维度"><button data-group="model">模型</button><button data-group="vendor">厂商</button><button data-group="client">客户端</button></div>
+<select id="metric" aria-label="计量方式"><option value="tokens">Token 数</option><option value="records">记录数</option></select>
+<div class="tabs" aria-label="显示方式"><button data-format="value">用量</button><button data-format="share">占比</button></div>
+</div>
+</div>
+<div class="chart-controls"><label class="all"><input id="all-curves" type="checkbox" aria-label="全选或清空曲线">全选</label><span id="curve-count" class="note" aria-live="polite"></span><button id="more" hidden aria-expanded="false" aria-controls="legend">展开全部</button></div>
+<div id="legend"></div>
+<div id="plot"><svg id="chart" tabindex="0" role="img" aria-label="全年 24 个半月的用量，左右键查看各期数据"></svg><div id="tooltip" hidden aria-live="polite"></div></div>
+<p id="caption"></p>
+</section>
+<section class="panel" id="leaders">
+<div class="head"><h2><span class="index">03</span><span id="timeline-title">主力模型变化</span></h2><span id="basis" class="note"></span></div>
+<ol id="timeline"></ol>
+</section>
+<section class="panel" id="list">
+<div class="head"><h2><span class="index">04</span><span id="ranking-title">全年排行</span></h2>
+<div class="flex"><label class="all"><input type="checkbox" id="all-ranks" aria-label="全选或清空排行曲线"><span id="rankall-label">全选</span></label>
+<input type="search" id="search" placeholder="搜索模型、厂商或客户端" aria-label="搜索模型、厂商或客户端"><button id="reset">重置</button></div></div>
+<div id="ranking"><table><thead><tr><th id="group-name">模型</th><th>已知 Token</th><th>记录数</th><th>有 Token 的记录</th><th id="share-title">占比</th><th>首次记录</th><th>末次记录</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<p class="note" id="ranknote"></p>
+<button id="record-trend" hidden>按记录数查看匹配项的趋势</button>
+</section>
+<section class="panel" id="monthly">
+<h2><span class="index">05</span>各客户端月度用量</h2>
+<p id="monthnote" class="note">单位为万 Token，按原始数值汇总后取整。横线表示没有记录，「有记录」表示用量未知。点选数值查看详情。</p>
+<div id="months"></div>
+<p id="month-value" class="note" aria-live="polite"></p>
+<details id="coverage" hidden><summary>各端覆盖情况</summary>
+<p class="note">已计入的入口也可能只有部分记录提供 Token。缺权限时请在允许的环境下读取，或仅导入用量文件。</p>
+<div id="coverage-grid"></div>
+<p id="monthread" aria-live="polite"></p>
+<p class="note" style="margin-top:10px">蓝色为有 Token，浅蓝为部分有 Token，橙色为仅有记录，红色为缺权限。灰色为无可用明细。点选月份查看具体数据，空白月份不能推断为从未使用。</p>
+<div id="sources"></div><details><summary>未发现候选文件</summary><p id="absent"></p></details></details></section>
+<details><summary>数据来源与统计口径</summary><div id="notes"></div></details>
+<details id="licenses"><summary>品牌图标与许可</summary>
+<p>模型旁优先显示系列图标，其次显示厂商图标。部分客户端使用所属品牌的图标。图标只用于识别，商标归各自权利人所有。</p>
+<pre>__BRAND_LICENSE__</pre></details>
+<footer><span>Agent Skill · __SKILL_NAME__</span><span>__AUTHOR_HANDLE__ · __GITHUB_PROFILE__</span><span>LOCAL · OFFLINE</span></footer>
+</main>
+<script id="data" type="application/json">__REPORT_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('data').textContent);
+const num=n=>n==null?'—':n.toLocaleString('en-US'), pct=n=>n>0&&n<0.00005?'<0.01%':(n*100).toFixed(2)+'%';
+const compact=n=>n>=1e8?+(n/1e8).toFixed(2)+'亿':n>=1e4?+(n/1e4).toFixed(2)+'万':+n.toFixed(2);
+const palette=['#2853ee','#ea5725','#0a9780','#9951d9','#ba7802','#d73579','#1197c2','#536181','#6d9821','#884438'];
+const names={model:'模型',vendor:'厂商',client:'客户端'}, units={tokens:'Token 数',records:'记录数'};
+const t=d.totals, periods=d.periods;
+const modelNames=new Set(d.models.filter(m=>m.model!=='其他').map(m=>m.model));
+const savedSelections=new Map();
+let group='model',metric=d.metric,format='value',ranked=[],selected=new Set(),colors=new Map(),values=new Map();
+let active=23,scales,available=[],recorded=new Map();
+const ink=(name,i)=>name==='其他'?'#8792aa':palette[i]||('hsl('+((i*137.508+10)%360)+' 66% 40%)');
+const colorMaps={};
+for(const dim of Object.keys(names)){
+ const order=d[dim+'s'].map(r=>r[dim]).filter(k=>k!=='其他');
+ colorMaps[dim]=new Map(order.concat('其他').map((name,i)=>[name,ink(name,i)]));
+}
+function svg(parent,tag,props,content){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(props))e.setAttribute(k,v);
+ if(content!==undefined)e.textContent=content;
+ parent.append(e);return e;
+}
+function el(parent,tag,content,cl){
+ const e=document.createElement(tag);if(cl)e.className=cl;
+ if(content!=null)e.textContent=content;parent.append(e);return e;
+}
+function dot(e,c){el(e,'i',null,'dot').style.setProperty('--c',c)}
+function badge(parent,dim,name){
+ const entry=d.brands?.[dim]?.[name];
+ if(!Array.isArray(entry))return;
+ const [key,title]=entry;
+ const img=el(parent,'img',null,'ai-logo');
+ img.alt='';img.dataset.brand=key;
+ img.title=dim==='model'?name+' · '+title:title;
+ img.src='data:image/png;base64,'+d.brands.png[key];
+}
+function marked(parent,dim,name,text=name){
+ badge(parent,dim,name);parent.append(text);
+}
+function reportTitle(){
+ const heading=document.querySelector('h1'),title=heading.textContent;
+ document.title=(d.demo?'模拟数据 · ':'')+d.year+' '+title;
+ // Wrap between the name and the caption. Even a very wide name stays intact.
+ const split=title.lastIndexOf('的 AI');
+ if(split<1)return;
+ heading.replaceChildren();
+ const owner=el(heading,'span',title.slice(0,split));
+ const caption=el(heading,'span',title.slice(split));
+ function fit(){
+  heading.style.fontSize='';
+  const available=heading.clientWidth,needed=Math.max(owner.offsetWidth,caption.offsetWidth);
+  if(available && needed>available){
+   heading.style.fontSize=parseFloat(getComputedStyle(heading).fontSize)*(available-2)/needed+'px';
+  }
+ }
+ fit();
+ window.addEventListener('resize',fit);
+}
+function header(){
+ reportTitle();
+ $('tag').hidden=!d.demo;
+ $('dates').textContent=t.first.replaceAll('-','.')+' 至 '+t.last.replaceAll('-','.')+' · '+(d.demo?'模拟数据':'本机记录');
+ for(let i=0;i<12;i++)svg($('mark'),'rect',{x:14,y:0,width:4,height:12,rx:1,fill:'#264de7',transform:'rotate('+i*30+' 16 16)'});
+ const grids=['0e11131519110e','040c040404040e','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e'];
+ [...String(d.year)].forEach((ch,i)=>{
+  for(let y=0;y<7;y++)for(let x=0;x<5;x++){
+   const on=parseInt(grids[ch].slice(2*y,2*y+2),16)&(16>>x);
+   svg($('year'),'circle',{cx:i*60+x*10+5,cy:y*10+5,r:on?4.4:1.6,fill:on?(i===3?'#244de8':'#202844'):'#d7daea'});
+  }
+ });
+ const story=$('story'),measure=d.metric,unitName=measure==='tokens'?' Token':' 条记录';
+ const leading=d.models.filter(r=>r.model!=='其他'&&r[measure]>0).sort((a,b)=>b[measure]-a[measure]);
+ const peak=periods.reduce((a,b)=>a[measure]>=b[measure]?a:b);
+ if(leading.length){
+  story.append(measure==='tokens'?'用量最高的是 ':'记录最多的是 ');
+  marked(el(story,'b'),'model',leading[0].model);story.append('，共 '+compact(leading[0][measure])+unitName.replace(' ','\u00a0')+'。');
+ }else story.textContent='这一年，有 '+t.days+' 天留下了 AI 使用记录。';
+ for(const [title,value,sub] of [
+  ['全年 Token 用量',t.tokens>=1e9?compact(t.tokens):num(t.tokens),num(t.metered)+' 条用量记录'],
+  ['使用记录',num(t.records),'覆盖 '+d.clients.length+' 个客户端'],
+  [measure==='tokens'?'用量高峰':'记录高峰',peak.label+'半月',compact(peak[measure])+unitName],
+  ['活跃天数',num(t.days),'活跃日均 '+compact(t[measure]/Math.max(1,t.days))+unitName.replace(' ','\u00a0')]]){
+  const dl=el($('metrics'),'dl');el(dl,'dt',title);el(dl,'dd',value);el(dl,'small',sub);
+  if(title==='全年 Token 用量'&&t.tokens>=1e9)el(dl,'small',num(t.tokens)+' Token').style.display='block';
+ }
+ const partner=d.best_partner||d.record_partner;
+ if(!partner)return;
+ $('metrics').classList.add('withBuddy');
+ const card=el($('metrics'),'dl');card.id='best-partner';
+ el(card,'dt','最佳搭子');
+ const combo=el(card,'dd');
+ const pair=el(combo,'span');
+ marked(pair,'vendor',partner.vendor);pair.append(' · ');marked(pair,'client',partner.client);
+ el(combo,'strong',partner.model);
+ combo.title=partner.tokens?'该组合全年使用 '+num(partner.tokens)+' Token':'该组合全年有 '+num(partner.records)+' 条记录';
+ if(!partner.tokens)el(card,'small','按记录数统计');
+}
+function distributions(){
+ const box=$('pies'),measure=d.metric,unit=measure==='records'?' 条记录':' Token';
+ const title=measure==='records'?'全年记录数占比':'全年 Token 占比';
+ $('pie-note').textContent=title+' · 前 10 名及其他';
+ for(const dim of Object.keys(names)){
+  const panel=el(box,'article',null,'pie');
+  panel.dataset.dimension=dim;
+  let rows=d.distribution[dim];
+  if(measure==='records'){
+   rows=d[dim+'s'].filter(r=>r[dim]!=='其他'&&r.records>0).sort((a,b)=>b.records-a.records)
+        .slice(0,10).map(r=>({name:r[dim],records:r.records}));
+   const rest=t.records-rows.reduce((n,item)=>n+item.records,0);
+   if(rest>0)rows.push({name:'其他',records:rest});
+  }
+  if(!rows.length)continue;
+  const visual=el(panel,'div'),heading=el(visual,'h3',names[dim]);
+  heading.id='pie-'+dim;panel.setAttribute('aria-labelledby',heading.id);
+  const ring=el(visual,'div',null,'ring');
+  const chart=svg(ring,'svg',{viewBox:'0 0 180 180',role:'img','aria-label':names[dim]+title});
+  const center=el(ring,'div',null,'inside'),value=el(center,'strong'),label=el(center,'span'),amount=el(center,'small');
+  const list=el(panel,'div',null,'parts'),arcs=[],keys=[];
+  let start=-Math.PI/2,pinned=-1;
+  function illuminate(i){
+   const item=rows[i<0?0:i];
+   label.textContent=item.name;
+   value.textContent=pct(item[measure]/t[measure]);
+   amount.textContent=i<0?'':compact(item[measure])+unit;
+   arcs.forEach((arc,j)=>{
+    arc.style.opacity=i<0||i===j?1:.27;
+    keys[j].setAttribute('aria-pressed',String(j===pinned));
+   });
+  }
+  const pt=(r,a)=>(90+r*Math.cos(a))+' '+(90+r*Math.sin(a));
+  rows.forEach((item,i)=>{
+   const fraction=item[measure]/t[measure],color=colorMaps[dim].get(item.name),percent=pct(fraction);
+   const text=item.name+' · '+num(item[measure])+unit+' · '+percent;
+   const end=start+Math.PI*2*fraction,mid=(start+end)/2;
+   // Two half arcs also cover the one-category case, where the endpoints coincide.
+   const path='M'+pt(88,start)+'A88 88 0 0 1 '+pt(88,mid)+'A88 88 0 0 1 '+pt(88,end)+
+              'L'+pt(61,end)+'A61 61 0 0 0 '+pt(61,mid)+'A61 61 0 0 0 '+pt(61,start)+'Z';
+   const arc=svg(chart,'path',{class:'slice',d:path,fill:color,stroke:'white',
+     'stroke-width':fraction===1?0:Math.min(1.5,fraction*120),'data-share':fraction});
+   svg(arc,'title',{},text);start=end;
+   const key=el(list,'button',null,'portion');
+   key.title=text;key.setAttribute('aria-label',text);
+   dot(key,color);badge(key,dim,item.name);el(key,'span',item.name);el(key,'b',percent);
+   arcs.push(arc);keys.push(key);
+   for(const target of [arc,key]){
+    target.onpointerenter=()=>illuminate(i);
+    target.onpointerleave=()=>illuminate(pinned);
+    target.onclick=()=>{pinned=pinned===i?-1:i;illuminate(pinned)};
+   }
+   key.onfocus=()=>illuminate(i);key.onblur=()=>illuminate(pinned);
+   key.onkeydown=e=>{if(e.key==='Escape'){pinned=-1;illuminate(-1)}};
+  });
+  illuminate(-1);
+ }
+}
+const clientAliases={Antigravity:'Google AGY anti-gravity 反重力',QwenWorkCN:'千问办公 Qwen Work CN',
+  Hermes:'Hermess Hermes Agent 爱马仕',OpenClaw:'Open Claw 龙虾',Cursor:'Cursor IDE',
+  'Grok Build':'Grok CLI xAI','Grok':'Grok 网页 xAI', 'Meta AI':'MetaAI',
+  '百度搭子':'DuMate 百度 DuMate','百度文心':'文心 AI 文心AI 文心一言 文小言 Wenxin ERNIE',
+  LibTV:'LibLib.tv LibLibTV','可灵':'Kling','即梦':'Jimeng Dreamina','通义万相':'Wan',
+  '火山方舟':'Volcengine Ark','阿里云百炼':'DashScope','海螺 AI':'Hailuo',
+  'DeepSeek Harness':'dsh 深度求索 DeepSeek CLI','DeepSeek 网页':'深度求索 网页版',
+  '悟空 Wukong':'钉钉悟空','通义灵码':'Lingma Qoder CN','iFlow CLI':'心流',QwenPaw:'CoPaw',
+  'Kimi Code':'Kimi Work','TRAE CLI':'TraeCli 字节跳动','腾讯元宝':'Yuanbao','飞书':'Feishu Lark',
+  '钉钉':'DingTalk','豆包办公':'Doubao','ZCode':'智谱','通义千问':'Qwen','智谱清言':'ChatGLM'};
+let breakdowns,matchedKeys;
+function prepare(reset=false){
+ $('legend').classList.remove('matched');
+ document.querySelector('#trend .sample-label').hidden=!d.demo;
+ ranked=[...d[group+'s']].sort((a,b)=>(b[metric]||0)-(a[metric]||0)||b.records-a.records);
+ colors=colorMaps[group];
+ recorded=new Map(ranked.map(r=>[r[group],new Set()]));
+ values=new Map(ranked.map(r=>[r[group],Array(24).fill(null)]));
+ breakdowns=new Map(ranked.map(r=>[r[group],{vendor:new Set(),model:new Set(),client:new Set(),parts:new Map()}]));
+ for(const r of d.series){
+  const i=r.period-1,name=r[group],row=values.get(name),entry=breakdowns.get(name);
+  if(r[metric]!=null){row[i]=(row[i]||0)+r[metric];recorded.get(name).add(i)}
+  for(const dim of Object.keys(names))entry[dim].add(r[dim]);
+  const key=group==='model'?r.client:r.model;
+  if(!entry.parts.has(key))entry.parts.set(key,{name:key,tokens:null,records:0});
+  const part=entry.parts.get(key);part.records+=r.records;
+  if(r.tokens!=null)part.tokens=(part.tokens||0)+r.tokens;
+ }
+ for(const info of breakdowns.values()){
+  info.match=[...info.vendor,...info.model,...info.client,...[...info.client].map(c=>clientAliases[c]||'')].join('\n').toLowerCase();
+  info.compact=info.match.replace(/[\t _-]+/g,'');
+  info.rows=Array.from(info.parts.values()).sort((a,b)=>(b[metric]||0)-(a[metric]||0)||b.records-a.records);
+ }
+ available=ranked.filter(r=>r[metric]!=null).map(r=>r[group]);
+ const saved=!reset&&savedSelections.get(group+'-'+metric);
+ selected=new Set(saved?available.filter(name=>saved.has(name)):available);
+ $('search').value='';$('ranking').scrollTop=0;
+ $('legend').classList.remove('expanded');$('legend').scrollTop=0;
+ render();
+}
+function legendSize(){
+ const box=$('legend'),expanded=box.classList.contains('expanded'),button=$('more');
+ const matching=box.classList.contains('matched');
+ button.hidden=!matching&&!expanded&&box.scrollHeight<=box.clientHeight+1;
+ button.textContent=expanded?'收起':matching?'全部图例':'展开全部';
+ button.setAttribute('aria-expanded',String(expanded));
+}
+function sync(){
+ savedSelections.set(group+'-'+metric,new Set(selected));
+ function state(box,keys){
+  const n=keys.filter(key=>selected.has(key)).length;
+  box.checked=keys.length>0&&n===keys.length;
+  box.indeterminate=n>0&&n<keys.length;box.disabled=!keys.length;
+ }
+ state($('all-curves'),available);state($('all-ranks'),matchedKeys);
+ $('curve-count').textContent='已选 '+selected.size+' / '+available.length+' 条曲线';
+ for(const key of $('legend').children){
+  const on=selected.has(key.dataset.key);
+  key.setAttribute('aria-pressed',String(on));key.title=(on?'隐藏 ':'显示 ')+key.dataset.key;
+ }
+ for(const input of $('ranks').querySelectorAll('input'))input.checked=selected.has(input.value);
+ if($('legend').classList.contains('matched')&&(!selected.size||selected.size===available.length)){
+  $('legend').classList.remove('matched');legendSize();
+ }
+ const searching=!!$('search').value.trim();
+ $('rankall-label').textContent=searching?'全选结果':'全选';
+ const unmetered=metric==='tokens'&&$('ranks').querySelector('input:disabled');
+ $('record-trend').hidden=!searching||(!matchedKeys.length&&!unmetered);
+ $('record-trend').textContent=unmetered?'按记录数查看匹配项的趋势':'只看匹配项的趋势';
+ $('ranknote').textContent='共 '+ranked.length+' 项，已选 '+selected.size+' 条曲线。'+
+   (searching?'匹配 '+$('ranks').querySelectorAll('input').length+' 项，小计包含匹配项的全年用量。':'')+
+   (unmetered?'缺少 Token 的项目可切换到记录数查看趋势。':'')+
+   '首次记录仅指当年可见数据中的最早日期。';
+ draw();
+}
+function toggle(name,on){
+ if(on)selected.add(name);else selected.delete(name);
+}
+function render(){
+ for(const e of document.querySelectorAll('[data-group]'))e.setAttribute('aria-pressed',e.dataset.group===group);
+ for(const e of document.querySelectorAll('[data-format]'))e.setAttribute('aria-pressed',e.dataset.format===format);
+ $('legend').replaceChildren();
+ for(const name of available){
+  const key=el($('legend'),'button',null,'key');
+  key.dataset.key=name;dot(key,colors.get(name));marked(key,group,name);
+  key.onclick=()=>{toggle(name,!selected.has(name));sync()};
+ }
+ caption();timeline();table();legendSize();
+}
+function caption(){
+ $('caption').textContent='每月 1–15 日为上半月，16 日起为下半月。点按图例切换曲线，点按图表查看各期数据。'+
+ (metric==='tokens'?'仅统计有 Token 的记录。':'')+(format==='share'?'分母含未绘出的项目。':'')+'空档表示没有可用数据。';
+}
+function displayed(name,i){
+ const v=values.get(name)[i];
+ if(v==null)return null;
+ if(format==='share')return periods[i][metric]>0?v/periods[i][metric]*100:null;
+ return v;
+}
+// Monotone cubic Hermite interpolation on equal-width half-months. A sign
+// change gets zero tangent; missing periods always start a separate subpath.
+function smoothPath(data,x,y){
+ let path='',i=0;
+ while(i<data.length){
+  if(data[i]==null){i++;continue}
+  const from=i;
+  while(i+1<data.length&&data[i+1]!=null)i++;
+  const end=i,slopes=[];
+  for(let j=from;j<end;j++)slopes.push(data[j+1]-data[j]);
+  const tangent=j=>{
+   if(j===from||j===end)return 0;
+   const a=slopes[j-from-1],b=slopes[j-from];
+   return a*b<=0?0:2*a*b/(a+b);
+  };
+  path+='M'+x(from)+' '+y(data[from]);
+  for(let j=from;j<end;j++){
+   path+='C'+x(j+1/3)+' '+y(data[j]+tangent(j)/3)+' '+x(j+2/3)+' '+
+    y(data[j+1]-tangent(j+1)/3)+' '+x(j+1)+' '+y(data[j+1]);
+  }
+  i++;
+ }
+ return path;
+}
+function draw(){
+ const chart=$('chart'), w=chart.clientWidth, mobile=w<600, h=mobile?245:300;
+ chart.setAttribute('height',h);
+ chart.replaceChildren();$('tooltip').hidden=true;
+ if(!selected.size){
+  scales=null;
+  svg(chart,'text',{x:w/2,y:h/2,'text-anchor':'middle'},'点击图例或勾选「全选」显示曲线');return;
+ }
+ const top=22,bottom=h-35,left=mobile?49:62,right=w-12;
+ let high=1;
+ for(const name of selected)for(const v of values.get(name))high=Math.max(high,v||0);
+ const power=10**Math.floor(Math.log10(high/4));
+ const step=[1,1.5,2,2.5,3,4,5,6,8,10].find(k=>k*power>=high/4)*power;
+ const max=format==='share'?100:Math.max(1,Math.ceil(step))*4;
+ const x=i=>left+(right-left)*i/23,y=n=>bottom-n/max*(bottom-top);
+ scales={x,y,left,right,top,bottom,w};
+ for(let k=0;k<=4;k++){
+  const n=max*k/4;
+  svg(chart,'line',{x1:left,x2:right,y1:y(n),y2:y(n),stroke:k?'#e7eaf2':'#d4daeb','stroke-dasharray':k?'3 4':'0'});
+  svg(chart,'text',{x:left-9,y:y(n)+4,'text-anchor':'end'},format==='share'?n+'%':compact(n));
+ }
+ for(let i=0;i<24;i++){
+  if(i%2===0&&(!mobile||i%4===0))svg(chart,'text',{x:x(i+.5),y:h-10,'text-anchor':'middle'},(i/2+1)+'月');
+  svg(chart,'line',{x1:x(i),x2:x(i),y1:bottom,y2:bottom+4,stroke:'#bfc6d7'});
+ }
+ for(const name of [...selected].reverse()){
+  const color=colors.get(name);
+  const data=periods.map((_,i)=>displayed(name,i));
+  const path=smoothPath(data,x,y);
+  svg(chart,'path',{d:path,class:'line','data-name':name,fill:'none',stroke:color,'stroke-linecap':'round','stroke-linejoin':'round','stroke-width':mobile?2:2.7});
+  data.forEach((v,i)=>{
+   if(v!=null&&recorded.get(name).has(i)){
+    const peak=v===Math.max(...data);
+    svg(chart,'circle',{cx:x(i),cy:y(v),class:'point','data-period':i+1,'data-value':v,'data-name':name,r:peak?(mobile?3.5:4.7):(mobile?1.5:2.2),
+                      fill:color,stroke:peak?'white':'none','stroke-width':1.5});
+   }
+  });
+ }
+ svg(chart,'g',{id:'cursor'});
+}
+function show(i){
+ if(!scales)return;
+ active=i;
+ const {x,y,top,bottom,w}=scales, cursor=$('cursor'),tip=$('tooltip');
+ cursor.replaceChildren();tip.replaceChildren();tip.hidden=false;
+ svg(cursor,'line',{x1:x(i),x2:x(i),y1:top,y2:bottom,stroke:'#7a839e','stroke-dasharray':'4 3'});
+ const p=periods[i];
+ el(tip,'b',p.label+'半月 · '+num(p[metric])+(metric==='tokens'?' Token':' 条'));
+ const items=[...selected].filter(name=>displayed(name,i)!=null).sort((a,b)=>(values.get(b)[i]||0)-(values.get(a)[i]||0));
+ for(const name of items.slice(0,10)){
+  const v=displayed(name,i),color=colors.get(name);
+  if(v!==null)svg(cursor,'circle',{cx:x(i),cy:y(v),r:4.5,fill:color,stroke:'white','stroke-width':1.6});
+  const r=el(tip,'div',null,'pair'),s=el(r,'span');dot(s,color);marked(s,group,name);
+  el(r,'strong',v==null?'—':format==='share'?pct(v/100):num(v));
+ }
+ if(items.length>10)el(tip,'div','仅列出所选前 10 项');
+ if(p.records)el(tip,'div',p.metered+' / '+p.records+' 条有 Token');
+ if(group==='model'&&p.new_models.length)el(tip,'div','首次记录 · '+p.new_models.slice(0,3).join('、')).style.overflowWrap='anywhere';
+ tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)>w/2?x(i)-tip.offsetWidth-10:x(i)+10))+'px';
+}
+function hide(){ $('tooltip').hidden=true;$('cursor')?.replaceChildren() }
+function timeline(){
+ const box=$('timeline');box.replaceChildren();
+ $('timeline-title').textContent=names[group]+'榜首变化';
+ $('basis').textContent='按'+units[metric]+'排名 · 包含所有'+names[group];
+ let previous=null;
+ periods.forEach((p,i)=>{
+  const order=ranked.map(r=>r[group]).filter(k=>values.get(k)[i]>0)
+        .sort((a,b)=>values.get(b)[i]-values.get(a)[i]);
+  const leader=order[0], amount=leader&&values.get(leader)[i];
+  if(!leader||leader==='其他'||(group==='model'&&!modelNames.has(leader))||(order.length>1&&values.get(order[1])[i]===amount)){
+   previous=null;return;
+  }
+  if(leader!==previous){
+   const li=el(box,'li'), title=el(li,'time',p.label+'半月');
+   title.style.color=colors.get(leader);marked(el(li,'h3'),group,leader);
+   el(li,'p',(previous?'超过 '+previous:'本期居首')+' · '+pct(amount/p[metric]));
+  }
+  previous=leader;
+ });
+ if(!box.children.length)el(box,'li','没有能判断唯一榜首的半月。');
+}
+function aggregate(){
+ return {tokens:null,records:0,metered:0,first:null,last:null};
+}
+function combine(a,r){
+ if(r.tokens!=null)a.tokens=(a.tokens||0)+r.tokens;
+ a.records+=r.records;a.metered+=r.metered;
+ if(!a.first||r.first&&r.first<a.first)a.first=r.first;
+ if(!a.last||r.last&&r.last>a.last)a.last=r.last;
+ return a;
+}
+function table(){
+ const body=$('ranks');body.replaceChildren();matchedKeys=[];
+ $('group-name').textContent=names[group];
+ $('ranking-title').textContent='全年'+names[group]+'排行';
+ $('share-title').textContent=units[metric]+'占比';
+ const query=$('search').value.trim().toLowerCase(),total=aggregate();
+ function cells(tr,r){
+  el(tr,'td',num(r.tokens));el(tr,'td',num(r.records));
+  el(tr,'td',num(r.metered)+' / '+num(r.records));
+  const td=el(tr,'td');
+  if(t[metric]&&r[metric]!=null){
+   const proportion=r[metric]/t[metric];
+   if(!tr.classList.contains('total'))el(el(td,'span',null,'bar'),'i').style.width=proportion*100+'%';
+   td.append(pct(proportion));
+  }else td.append('—');
+  el(tr,'td',r.first?r.first.slice(5):'—');el(tr,'td',r.last?r.last.slice(5):'—');
+  ['Token','记录','有用量','占比','首次','末次'].forEach((v,i)=>tr.cells[i+1].dataset.label=v);
+ }
+ for(const r of ranked){
+  const name=r[group],info=breakdowns.get(name);
+  if(!info.match.includes(query)&&!info.compact.includes(query.replace(/[\t _-]+/g,'')))continue;
+  combine(total,r);
+  const tr=el(body,'tr'),first=el(tr,'td');
+  tr.style.setProperty('--c',colors.get(name));
+  const label=el(first,'label'),check=el(label,'input');
+  check.type='checkbox';check.value=name;check.disabled=r[metric]==null;
+  if(!check.disabled)matchedKeys.push(name);
+  check.onchange=()=>{toggle(name,check.checked);sync()};
+  marked(label,group,name);
+  if(group==='model'){
+   const by=el(first,'small');
+   for(const dim of ['vendor','client']){
+    if(dim==='client')by.append(' · ');
+    [...info[dim]].forEach((item,i)=>{if(i)by.append('、');marked(by,dim,item)});
+   }
+  }
+  const details=el(first,'details');
+  el(details,'summary',group==='model'?'客户端明细':'模型明细');
+  for(const row of info.rows){
+   marked(el(details,'p'),group==='model'?'client':'model',row.name,
+      row.name+' · '+(row.tokens==null?'用量未知':num(row.tokens)+' Token')+' · '+num(row.records)+' 条记录');
+  }
+  cells(tr,r);
+ }
+ if(body.children.length){
+  const tr=el(body,'tr',null,'total');
+  el(tr,'td',query?'筛选小计':'合计');cells(tr,total);
+ }else el(el(body,'tr'),'td','没有匹配的记录').colSpan=7;
+ sync();
+}
+function months(){
+ const clients=[...d.clients].sort((a,b)=>(a.first||'').localeCompare(b.first||'')).map(r=>r.client);
+ const matrix=new Map(clients.map(name=>[name,Array.from({length:12},aggregate)]));
+ for(const r of d.series)combine(matrix.get(r.client)[Math.floor((r.period-1)/2)],r);
+ const table=el($('months'),'table'),head=el(el(table,'thead'),'tr'),body=el(table,'tbody');
+ for(const title of ['月份',...clients,'合计']){
+  const th=el(head,'th');th.scope='col';marked(th,'client',title);
+ }
+ let activeCell;
+ function row(title,from,to){
+  const tr=el(body,'tr',null,to>from?'sum':''),total=aggregate();el(tr,'td',title);
+  function cell(r,name){
+   const n=r.tokens;
+   const text=!r.records?'—':n==null?'有记录':n>0&&n<5000?'<1':num(Math.round(n/10000));
+   const td=el(tr,'td',text);
+   if(!r.records)return;
+   td.title=(n==null?'Token 未知':num(n)+' Token')+' · '+num(r.records)+' 条记录 · '+num(r.metered)+' 条有用量';
+   td.dataset.detail=title+' · '+name+' · '+td.title;
+   td.tabIndex=0;td.setAttribute('aria-label',td.dataset.detail);
+   td.onclick=()=>{
+    if(activeCell)activeCell.removeAttribute('aria-selected');
+    activeCell=td;td.setAttribute('aria-selected','true');$('month-value').textContent=td.dataset.detail;
+   };
+   td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();td.click()}};
+  }
+  for(const name of clients){
+   const r=matrix.get(name).slice(from,to+1).reduce(combine,aggregate());
+   cell(r,name);combine(total,r);
+  }
+  cell(total,'合计');
+ }
+ for(let i=0;i<12;i++){
+  row((i+1)+'月',i,i);
+  if(i===5)row('上半年',0,5);
+ }
+ row('下半年',6,11);row('全年',0,11);
+}
+function monthGrid(){
+ if(!d.monthly)return;
+ const box=$('coverage-grid'),header=el(box,'div',null,'monthline');
+ el(header,'strong',d.year+' 各月覆盖');
+ for(let i=1;i<=12;i++)el(header,'span',i);
+ let first;
+ const entries=Object.entries(d.monthly).sort((a,b)=>d.coverage[b[0]].records-d.coverage[a[0]].records);
+ for(const [name,months] of entries){
+  const stats=d.coverage[name];
+  if(!stats.records&&!stats.denied&&!stats.files)continue;
+  const line=el(box,'div',null,'monthline');marked(el(line,'strong'),'client',name);
+  for(const r of months){
+   const [bg,ink,symbol]=r.metered?(r.metered===r.records?['#2b50de','#fff','✓']:['#dbe7ff','#2142b0','◐']):
+    r.records?['#ffe5bd','#974500','●']:r.status==='缺权限'?['#ffe0de','#ab3024','!']:['#f0f2f7','#808aa0','–'];
+   const b=el(line,'button',symbol);
+   b.style.background=bg;b.style.color=ink;
+   const detail=[name,r.month+' 月',r.status,r.tokens==null?'Token 未知':num(r.tokens)+' Token',
+                 num(r.metered)+' / '+num(r.records)+' 条有用量',r.first?'首条 '+r.first.slice(5):'',
+                 r.first_metered?'首笔用量 '+r.first_metered.slice(5):'',stats.denied?'该端有文件缺权限':''].filter(Boolean).join(' · ');
+   b.title=detail;b.setAttribute('aria-label',detail);
+   b.onclick=()=>{
+     box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+     b.setAttribute('aria-pressed','true');$('monthread').textContent=detail;
+   };
+   if(!first&&r.records)first=b;
+  }
+ }
+ if(first)first.click();
+}
+function clientCheck(){
+ const entries=Object.entries(d.coverage||{});
+ if(!entries.length)return;
+ const aliases=clientAliases;
+ const clients=$('client-list'),input=$('client-search');
+ const onPie=new Set(d.distribution.client.map(r=>r.name));
+ const unmetered=d.clients.filter(r=>!r.metered).length;
+ $('client-check').hidden=false;
+ $('client-overview').textContent=num(d.clients.length)+' 个有记录 · '+num(unmetered)+' 个缺少 Token';
+ $('client-hint').textContent=d.demo?'模拟数据仅显示示例中的客户端，未扫描本机。':
+  '这里也列出没有进入前十、缺少 Token 或需要导入的来源。未发现文件的客户端可能没有安装，或日志保存在其他位置。';
+ function explain(name,r){
+  const reason=[];
+  if(r.denied)reason.push('部分文件缺少读取权限');
+  if(r.failed)reason.push('部分文件读取失败');
+  if(r.records){
+   if(!r.metered)reason.push('切换到「记录数」查看趋势');
+   else if(!r.tokens)reason.push('已记录的 Token 总量为零');
+   else if(!onPie.has(name))reason.push('用量已计入分布图的「其他」');
+   if(r.metered&&r.records!==r.metered)reason.push('部分记录缺少 Token');
+  }else if(r.status==='未发现')reason.push('未找到可识别的会话文件');
+  else if(r.status==='需导入')reason.push('需自行提供导出的用量或消息记录');
+  else if(r.status==='入口关联')reason.push('仅关联后端会话，不重复累加');
+  else if(r.status==='待核验')reason.push('本年未读到可用记录，请检查年份和格式');
+  else if(r.status==='已合并')reason.push('与其他来源重复，已合并');
+  if(name==='Antigravity'){
+   const a=d.diagnostics;
+   if(a.agy_legacy_files)reason.push(num(a.agy_legacy_files)+' 份旧版 .pb 仅作文件提示');
+   if(a.agy_missing_time)reason.push(num(a.agy_missing_time)+' 条缺少可靠时间');
+   if(a.agy_invalid_rows||a.agy_unrecognized_db)reason.push('存在无法识别的数据库记录');
+   if(!r.records&&r.files&&!reason.length)reason.push('未找到可用时间和用量，可导入用量表');
+  }
+  if(name==='DeepSeek Harness'){
+   const a=d.diagnostics;
+   if(a.dsh_missing_zstd)reason.push(num(a.dsh_missing_zstd)+' 个文件缺少 Zstandard 解码器');
+   if(a.dsh_incomplete_usage)reason.push('部分记录缺少完整计数，仅统计记录数');
+   if(a.dsh_seed_incomplete)reason.push('跳过无法区分继承历史的分支');
+   if(a.dsh_missing_view)reason.push('会话库缺少用量视图');
+  }
+  if(name==='QwenPaw'&&r.records)reason.push('按天及模型汇总');
+  if(name==='Cursor'){
+   if(d.diagnostics.cursor_unknown_db)reason.push('存在未识别的会话库，可补充用量导出');
+   if(d.diagnostics.cursor_missing_time)reason.push('部分本地记录缺少时间');
+   if(r.files&&r.records)reason.push('本地记录可能不完整，可导入用量面板明细');
+  }
+  if(name==='Hermes'&&d.diagnostics.hermes_summaries)reason.push('按会话开始时间归期');
+  if(name==='Grok Build'&&d.diagnostics.grok_missing_time)reason.push('部分轮次缺少时间');
+  if(name==='百度搭子'){
+   if(d.diagnostics.dumate_unverified)reason.push('已排除无法确认来自搭子的其他来源');
+   if(d.diagnostics.dumate_unknown_db)reason.push('存在未识别的会话库');
+  }
+  if(name==='LibTV'&&r.records)reason.push('按已知模型统计，缺少型号时只记入口');
+  if(name==='悟空 Wukong'&&r.records)reason.push('按任务汇总');
+  return reason.join('，')||'已包含在年度统计中';
+ }
+ entries.sort((a,b)=>(b[1].tokens||0)-(a[1].tokens||0)||b[1].records-a[1].records||b[1].files-a[1].files);
+ function filter(){
+  const query=input.value.trim().toLowerCase().replace(/[\s_-]+/g,'');
+  clients.replaceChildren();clients.scrollTop=0;
+  for(const [name,r] of entries){
+   if(!(name+' '+(aliases[name]||'')).toLowerCase().replace(/[\s_-]+/g,'').includes(query))continue;
+   const line=el(clients,'div',null,'client-line');
+   marked(el(line,'strong'),'client',name,name==='QwenWorkCN'?'千问办公 · QwenWorkCN':name);
+   el(line,'span',r.status,r.metered?'measured':r.records||r.files||r.denied?'partial':'');
+   el(line,'b',r.records?(r.tokens==null?'Token 未知':num(r.tokens)+' Token')+' · '+num(r.records)+' 条记录':
+      r.files?num(r.files)+' 个候选文件':'未计入');
+   el(line,'small',explain(name,r));
+  }
+  const count=clients.children.length;
+  $('client-count').textContent='匹配 '+num(count)+' 个来源';
+  if(!count)el(clients,'p',d.demo?'此示例中没有匹配的客户端。':'没有匹配的客户端。可用通用用量表补充。','note');
+ }
+ input.oninput=filter;filter();
+}
+function notes(){
+ clientCheck();
+ monthGrid();
+ if(d.coverage){
+  $('coverage').hidden=false;
+  const absent=[];
+  for(const [name,r] of Object.entries(d.coverage)){
+   if(r.status==='未发现'||(r.status==='需导入'&&!r.files)){absent.push(name);continue}
+   const row=el($('sources'),'div',null,'head');row.style.cssText='padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere';
+   marked(el(row,'strong'),'client',name,name+' · '+r.status);
+   el(row,'span',[r.records?num(r.metered)+' / '+num(r.records)+' 条有用量':'',r.tokens!=null?num(r.tokens)+' Token':'',
+     r.files?num(r.files)+' 个文件':'',r.denied?'缺权限 '+r.denied:'',r.merged?'已合并 '+r.merged:'',r.failed?'读取失败 '+r.failed:'',
+     r.status==='待核验'?'检查年份或格式':''].filter(Boolean).join(' · '),'note');
+  }
+  $('absent').textContent=absent.join('、')||'无';
+ }
+ const add=msg=>el($('notes'),'p',msg);
+ if(d.orca&&Object.keys(d.orca).length){
+   add('Orca 仅作入口关联，不重复累加。全部已扫描会话中匹配的标识数 / 引用标识数：'+Object.entries(d.orca).map(([name,v])=>name+' '+v.matched+' / '+v.referenced).join('、')+'。匹配索引不代表已有 Token。');
+ }
+ if(d.coverage&&d.coverage['Qoder CLI']?.files)add('Qoder 优先按会话完成事件的输入加输出计量，未另加缓存。积分、代码行数和空占位均不计为 Token。');
+ if(d.diagnostics.daily_fallback)add('Claude Code 日汇总仅补同一日期、同一模型缺少明细的部分。一行是当日该模型的合计，不能还原消息次数或确定入口。');
+ if(d.coverage?.['QwenWorkCN']?.files)add('千问办公优先使用独立的 qwenwork.db 助手明细。业务消息仅在缺少用量明细的日期回退。');
+ if(d.demo)add('这是一份模拟年报。模型组合、时间和用量均为虚构，仅展示功能。');
+ add('统计年份 '+d.year+'，时区 '+(d.timezone==='local'?'生成报告时的系统本地时区':d.timezone)+'。记录可来自模型回复、用量事件或汇总，不能直接等同于提问次数。');
+ add('首条记录 '+t.first+'，首条有 Token 的记录 '+(t.first_metered||'未知')+'。');
+ add('有 '+num(t.records-t.metered)+' 条记录缺少 Token。缺失值显示为 — 。只汇总日志提供的数值，可能包含缓存和推理 Token，不能直接折算费用。');
+ if(d.coverage?.Antigravity?.files)add('Antigravity 优先计入有明确时间和用量的会话库记录。同一会话同一月份的文本日志仅作回退。旧版 .pb 文件不计入。');
+ if(d.coverage?.['百度搭子']?.files)add('百度搭子只计入带千帆运行标记的助手消息。相同消息以最近更新的副本为准。');
+ if(d.coverage?.Cursor?.records)add('Cursor 按天优先采用有用量的面板 JSON，其次是用量 CSV，再看本地会话库。同日导出不完整时可能少计。');
+ if(d.coverage?.['Grok Build']?.records)add('同一 Grok Build 会话同日有多种记录时，优先使用轮次明细，再看更新日志与逐次调用。');
+ if(d.coverage?.LibTV?.records||d.diagnostics.generation_tool_results)add('生成任务与其他模型共同排行。时长、积分和视频条数不折算为 Token。缺少用量时按记录数查看。');
+ add('榜首更替只比较有连续数据且第一名明确的相邻两期。');
+ add('已纳入入口：'+d.clients.map(r=>r.client+'（'+num(r.records)+' 条）').join('、')+'。');
+ const missing=Object.keys(d.files).filter(k=>!d.files[k]);
+ if(missing.length&&!d.coverage)add('未发现候选文件：'+missing.join('、')+'。');
+ const issues={external_zstd:'由本机解压工具读取的压缩文件',daily_fallback:'补入 Claude Code 日汇总',metadata_databases:"Antigravity 会话库",
+   cursor_overlap:'Cursor 已由较高优先级来源覆盖的记录',cursor_failed:'Cursor 跳过的失败记录',
+   cursor_unknown_db:'Cursor 未识别的会话库',cursor_missing_time:'Cursor 缺少时间的本地记录',
+   grok_overlap:'Grok Build 已由较高优先级来源覆盖的记录',grok_missing_time:'Grok Build 缺少时间的轮次',
+   dumate_unverified:'搭子会话库内来源未核实的助手消息',dumate_unknown_db:'未识别的搭子会话库',
+   generation_skipped:'跳过未确认成功的任务或回复',generation_missing_time:'跳过缺少时间的任务或回复',
+   generation_tool_results:'工具返回的生成记录（去重和年度筛选前）',
+   agy_legacy_files:"Antigravity 旧版文件（未计量）",agy_valid_rows:"Antigravity 可解析的用量行（去重和年度筛选前）",
+   agy_invalid_rows:"Antigravity 跳过的损坏或未知格式行",agy_unrecognized_db:"Antigravity 未识别的数据库",
+   agy_missing_time:"Antigravity 跳过的无可靠时间记录",agy_step_times:"按步骤恢复时间的记录",
+   dsh_older_generations:'Harness 跳过的历史版本',dsh_inherited:'Harness 跳过的分支继承记录',
+   dsh_seed_incomplete:'Harness 缺少继承边界的会话',dsh_missing_view:'Harness 缺少用量视图的会话库',
+   dsh_incomplete_usage:'Harness 计数不完整的记录',dsh_missing_zstd:'Harness 缺少解码器的压缩日志',
+   agy_overlapping_logs:"被会话库覆盖的同月文本记录",wukong_tasks:"悟空任务汇总",qwenpaw_rollups:"QwenPaw 日汇总" ,placeholder_zero:"跳过占位零值",missing_zstd:'缺少 Zstandard 解码器，跳过压缩文件',hermes_summaries:'按开始时间计入的 Hermes 汇总',duplicate_files:'跳过相同文件',possible_overlap:'跨端同秒同模型同用量（保留，待核对）',duplicates:'合并重复或更新记录',invalid_time:'无有效时间',invalid_tokens:'无效 Token',malformed:'格式异常',unreadable:'无法读取',outside_year:'年度以外',missing_input:'缺失或不支持的输入',no_events:'无可用事件的文件',counter_resets:'累计值重置',prior_balance:'忽略首次快照中的历史余额',session_summaries:'按结束时间计入的会话汇总'};
+ const info=Object.entries(d.diagnostics).filter(([k,v])=>v&&!k.includes("/")).map(([k,v])=>(issues[k]||k)+' '+num(v));
+ if(info.length)add(info.join(' · '));
+ add('同一调用若同时出现在客户端和网关，且没有可匹配的标识，可能重复。未保留的历史、其他设备与未导入的网页记录不在统计范围内。分享前请检查模型名、客户端名称和日期。');
+}
+$('print').onclick=()=>window.print();
+$('metric').value=metric;$('metric').options[0].disabled=!t.metered;
+$('metric').onchange=e=>{metric=e.target.value;prepare()};
+for(const b of document.querySelectorAll('[data-group]'))b.onclick=()=>{group=b.dataset.group;prepare()};
+for(const b of document.querySelectorAll('[data-format]'))b.onclick=()=>{
+ format=b.dataset.format;
+ for(const f of document.querySelectorAll('[data-format]'))f.setAttribute('aria-pressed',f.dataset.format===format);
+ caption();draw();
+};
+$('all-curves').onchange=e=>{selected=new Set(e.target.checked?available:[]);sync()};
+$('all-ranks').onchange=e=>{for(const name of matchedKeys)toggle(name,e.target.checked);sync()};
+$('search').oninput=()=>{$('ranking').scrollTop=0;table()};
+$('record-trend').onclick=()=>{
+ const filter=$('search').value;
+ if(metric==='tokens'&&$('ranks').querySelector('input:disabled'))$('metric').value=metric='records';
+ prepare();
+ $('search').value=filter;table();selected=new Set(matchedKeys);
+ $('legend').classList.add('matched');sync();legendSize();
+ $('trend').scrollIntoView();$('trend').focus({preventScroll:true});
+};
+$('reset').onclick=()=>prepare(true);
+$('more').onclick=()=>{$('legend').classList.toggle('expanded');$('legend').scrollTop=0;legendSize()};
+const chart=$('chart');
+chart.onpointermove=chart.onpointerdown=e=>{
+ if(!scales)return;
+ const pos=e.clientX-chart.getBoundingClientRect().left;
+ show(Math.max(0,Math.min(23,Math.round((pos-scales.left)/(scales.right-scales.left)*23))));
+};
+chart.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};
+chart.onblur=hide;
+chart.onkeydown=e=>{
+ if(e.key==='Escape')hide();
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();show(Math.max(0,Math.min(23,active+(e.key==='ArrowLeft'?-1:1))));
+ }
+};
+window.addEventListener('resize',()=>{draw();legendSize()});window.addEventListener('beforeprint',draw);
+function navigation(){
+ const bar=$('topbar'),links=Array.from($('chapters').querySelectorAll('a'));
+ const sections=links.map(a=>$(a.hash.slice(1)));
+ let pending=false,last=-1;
+ const update=()=>{
+  pending=false;
+  const threshold=bar.getBoundingClientRect().bottom+36;
+  let current=0;
+  sections.forEach((section,i)=>{
+   if(!section.hidden&&section.getBoundingClientRect().top<=threshold)current=i;
+  });
+  if(window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)current=sections.length-1;
+  const ratio=window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  $('progress').style.transform='scaleX('+Math.min(1,Math.max(0,ratio))+')';
+  if(current===last)return;
+  last=current;
+  links.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ };
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
+ const measure=()=>{document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px');schedule()};
+ links.forEach((a,i)=>a.onclick=e=>{
+  e.preventDefault();
+  sections[i].scrollIntoView({block:'start'});schedule();
+ });
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(measure);
+  observer.observe(bar);observer.observe(document.querySelector('main'));
+ }
+ measure();
+}
+header();distributions();prepare();months();notes();navigation();
+</script>
+</body>
+</html>
